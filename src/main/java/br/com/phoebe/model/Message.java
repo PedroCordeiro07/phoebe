@@ -16,6 +16,7 @@ public class Message {
 
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
+    @Column(name = "id")
     private UUID id;
 
     @NotBlank(message = "Message content is mandatory!")
@@ -24,7 +25,7 @@ public class Message {
 
     @NotNull(message = "Message sender is mandatory! Ex: USER or LLM")
     @Enumerated(EnumType.STRING)
-    @Column(nullable = false)
+    @Column(name = "sender", nullable = false)
     private MessageSender sender;
 
     @CreationTimestamp

@@ -1,9 +1,9 @@
 package br.com.phoebe.model;
 
-import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Size;
 import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
 
@@ -18,31 +18,32 @@ public class Task {
 
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
-    @JsonProperty(access = JsonProperty.Access.READ_ONLY)
+    @Column(name = "id")
     private UUID id;
 
     @NotBlank(message = "Title is mandatory!")
-    @Column(nullable = false)
+    @Size(max = 100)
+    @Column(name = "title", nullable = false, length = 100)
     private String title;
 
     @NotBlank(message = "Description is mandatory!")
-    @Column(nullable = false)
+    @Column(name = "description", columnDefinition = "TEXT", nullable = false)
     private String description;
 
     @Enumerated(EnumType.STRING)
-    @Column(nullable = false)
+    @Column(name = "status", nullable = false)
     private TaskStatus status = TaskStatus.PENDING;
 
     @CreationTimestamp
-    @Column(nullable = false)
+    @Column(name = "created_at", nullable = false)
     private Instant createdAt;
 
     @NotNull(message = "Due date is mandatory!")
-    @Column(nullable = false)
+    @Column(name = "due_at", nullable = false)
     private Instant dueAt;
 
     @UpdateTimestamp
-    @Column(insertable = false)
+    @Column(name = "updated_at", insertable = false)
     private Instant updatedAt;
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)

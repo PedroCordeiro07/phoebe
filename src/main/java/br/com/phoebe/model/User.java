@@ -1,6 +1,5 @@
 package br.com.phoebe.model;
 
-import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
@@ -13,7 +12,7 @@ public class User {
 
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
-    @JsonProperty(access = JsonProperty.Access.READ_ONLY)
+    @Column(name = "id")
     private UUID id;
 
     @NotBlank(message = "Name is mandatory!")
@@ -22,7 +21,7 @@ public class User {
 
     @NotBlank(message = "E-mail is mandatory")
     @Email(message = "Invalid E-mail")
-    @Column(nullable = false, unique = true)
+    @Column(name = "email", nullable = false, unique = true)
     private String email;
 
     public UUID getId() {
@@ -40,5 +39,4 @@ public class User {
     public String getEmail() {
         return email;
     }
-
 }

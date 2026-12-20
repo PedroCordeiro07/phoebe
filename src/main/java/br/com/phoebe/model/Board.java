@@ -31,12 +31,6 @@ public class Board {
     public UUID getId() {
         return id;
     }
-    public void setUser(User user) {
-        this.user = user;
-    }
-    public User getUser() {
-        return user;
-    }
     public void setTitle(String title) {
         this.title = title;
     }
@@ -48,5 +42,11 @@ public class Board {
     }
     public String getDescription() {
         return description;
+    }
+    public void setUser(User user) {
+        this.user = user;
+    }
+    public User getUser() {
+        return user;
     }
 }

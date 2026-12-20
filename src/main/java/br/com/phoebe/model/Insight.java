@@ -18,33 +18,33 @@ public class Insight {
 
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
+    @Column(name = "id")
     private UUID id;
 
     @NotBlank(message = "Title is mandatory!")
     @Size(max = 100)
-    @Column(nullable = false,  length = 100)
+    @Column(name = "title", nullable = false,  length = 100)
     private String title;
 
     @NotBlank(message = "Description is mandatory!")
-    @Size(max = 1000)
-    @Column(nullable = false,   length = 1000)
+    @Column(name = "description", columnDefinition = "TEXT", nullable = false)
     private String description;
 
     @NotNull(message = "Urgency level is mandatory!")
     @Enumerated(EnumType.STRING)
-    @Column(nullable = false)
+    @Column(name = "urgency", nullable = false)
     private InsightUrgency urgency;
 
     @Enumerated(EnumType.STRING)
-    @Column(nullable = false)
+    @Column(name = "status", nullable = false)
     private InsightStatus status = InsightStatus.PENDING;
 
     @CreationTimestamp
-    @Column(nullable = false)
+    @Column(name = "created_at", nullable = false)
     private Instant createdAt;
 
     @UpdateTimestamp
-    @Column(insertable = false)
+    @Column(name = "updated_at", insertable = false)
     private Instant updatedAt;
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)

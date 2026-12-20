@@ -15,6 +15,7 @@ public class Memory {
 
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
+    @Column(name = "id")
     private UUID id;
 
     @NotBlank(message = "Memory content is mandatory!")
@@ -27,7 +28,7 @@ public class Memory {
 
     @NotNull(message = "Type of memory is mandatory! Ex: BOARD or GLOBAL")
     @Enumerated(EnumType.STRING)
-    @Column(nullable = false)
+    @Column(name = "type", nullable = false)
     private MemoryType type;
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
@@ -51,6 +52,12 @@ public class Memory {
     public Instant getCreatedAt() {
         return createdAt;
     }
+    public MemoryType getType() {
+        return type;
+    }
+    public void setType(MemoryType type) {
+        this.type = type;
+    }
     public Board getBoard() {
         return board;
     }
@@ -62,11 +69,5 @@ public class Memory {
     }
     public void setUser(User user) {
         this.user = user;
-    }
-    public MemoryType getType() {
-        return type;
-    }
-    public void setType(MemoryType type) {
-        this.type = type;
     }
 }
