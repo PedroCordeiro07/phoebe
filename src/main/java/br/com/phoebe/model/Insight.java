@@ -40,7 +40,7 @@ public class Insight {
     private InsightStatus status = InsightStatus.PENDING;
 
     @CreationTimestamp
-    @Column(name = "created_at", nullable = false)
+    @Column(name = "created_at", nullable = false, updatable = false)
     private Instant createdAt;
 
     @UpdateTimestamp
@@ -48,8 +48,8 @@ public class Insight {
     private Instant updatedAt;
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
-    @JoinColumn(name = "user_id", nullable = false)
-    private User user;
+    @JoinColumn(name = "board_id", nullable = false)
+    private Board board;
 
     public UUID getId() {
         return id;
@@ -66,14 +66,8 @@ public class Insight {
     public String getDescription() {
         return description;
     }
-    public void setCreatedAt(Instant createdAt) {
-        this.createdAt = createdAt;
-    }
     public Instant getCreatedAt() {
         return createdAt;
-    }
-    public void setUpdatedAt(Instant updatedAt) {
-        this.updatedAt = updatedAt;
     }
     public Instant getUpdatedAt() {
         return updatedAt;
@@ -90,10 +84,10 @@ public class Insight {
     public InsightUrgency getUrgency() {
         return urgency;
     }
-    public void setUser(User user) {
-        this.user = user;
+    public void setBoard(Board board) {
+        this.board = board;
     }
-    public User getUser() {
-        return user;
+    public Board getBoard() {
+        return board;
     }
 }
