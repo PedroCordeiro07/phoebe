@@ -3,6 +3,7 @@ package br.com.phoebe.model;
 import br.com.phoebe.model.enums.MessageSender;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 import org.hibernate.annotations.CreationTimestamp;
 
 import java.time.Instant;
@@ -18,9 +19,10 @@ public class Message {
     private UUID id;
 
     @NotBlank(message = "Message content is mandatory!")
-    @Column(name = "content", columnDefinition = "TEXT")
+    @Column(name = "content", columnDefinition = "TEXT", nullable = false)
     private String content;
 
+    @NotNull(message = "Message sender is mandatory! Ex: USER or LLM")
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
     private MessageSender sender;

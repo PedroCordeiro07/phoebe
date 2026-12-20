@@ -3,6 +3,7 @@ package br.com.phoebe.model;
 import br.com.phoebe.model.enums.MemoryType;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 import org.hibernate.annotations.CreationTimestamp;
 
 import java.time.Instant;
@@ -17,13 +18,14 @@ public class Memory {
     private UUID id;
 
     @NotBlank(message = "Memory content is mandatory!")
-    @Column(name = "content", columnDefinition = "TEXT")
+    @Column(name = "content", columnDefinition = "TEXT", nullable = false)
     private String content;
 
     @CreationTimestamp
     @Column(name = "created_at", nullable = false, updatable = false)
     private Instant createdAt;
 
+    @NotNull(message = "Type of memory is mandatory! Ex: BOARD or GLOBAL")
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
     private MemoryType type;

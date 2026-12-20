@@ -5,6 +5,7 @@ import br.com.phoebe.model.enums.InsightUrgency;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Size;
 import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
 
@@ -20,11 +21,13 @@ public class Insight {
     private UUID id;
 
     @NotBlank(message = "Title is mandatory!")
-    @Column(nullable = false)
+    @Size(max = 100)
+    @Column(nullable = false,  length = 100)
     private String title;
 
     @NotBlank(message = "Description is mandatory!")
-    @Column(nullable = false)
+    @Size(max = 1000)
+    @Column(nullable = false,   length = 1000)
     private String description;
 
     @NotNull(message = "Urgency level is mandatory!")
