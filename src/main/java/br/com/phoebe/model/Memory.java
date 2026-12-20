@@ -55,4 +55,16 @@ public class Memory {
     public void setBoard(Board board) {
         this.board = board;
     }
+    public User getUser() {
+        return user;
+    }
+    public void setUser(User user) {
+        this.user = user;
+    }
+    public MemoryType getType() {
+        return type;
+    }
+    public void setType(MemoryType type) {
+        this.type = type;
+    }
 }
